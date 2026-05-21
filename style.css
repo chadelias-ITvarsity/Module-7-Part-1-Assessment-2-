@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f0f0f, #1a0000, #0f0f0f);
+    color: #ff3333;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(180, 20, 20, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+h1 {
+    color: #eeeeee;
+    text-shadow: 0 0 20px #ff2222,
+                 0 0 40px #990000;
+    font-size: 2.1rem;
+    margin-bottom: 8px;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    color: #cc4444;
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+    letter-spacing: 3px;
+    opacity: 0.9;
+}
+
+table {
+    border-collapse: collapse;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+                0 0 60px rgba(153, 0, 0, 0.5);
+    border: 5px solid #555555;
+    border-radius: 20px;
+    background: #0a0a0a;
+    padding: 18px;
+    gap: 10px;
+}
+
+#Inputbox {
+    width: 100%;
+    height: 100px;
+    font-size: 2.5rem;
+    text-align: right;
+    padding: 20px 18px;
+    border: 3px solid #660000;
+    background: #111111;
+    color: #ff5555;
+    box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+    font-family: 'Press Start 2P', cursive;
+    margin-bottom: 15px;
+}
+
+td {
+    width: 92px;
+    height: 92px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 1.85rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+    border: 2px solid #222222;
+    color: #eeeeee;
+    background: #1f1f1f;
+    border-radius: 12px;
+}
+
+/* Numbers */
+td:nth-child(1), td:nth-child(2), td:nth-child(3) {
+    background: #252525;
+    color: #cccccc;
+}
+
+/* Operators */
+td:nth-child(4) {
+    background: #3f0a0a;
+    color: #ff7777;
+    font-weight: bold;
+}
+
+/* AC Button */
+td[onclick*="btnACPressed"] {
+    background: #660000;
+    color: #ffcc88;
+    font-weight: bold;
+}
+
+/* Equals Button */
+tr:last-child td {
+    background: linear-gradient(#990000, #660000);
+    color: #ffeeee;
+    font-size: 2.4rem;
+    font-weight: bold;
+}
+
+td:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 60, 60, 0.4);
+}
+
+td:nth-child(4):hover {
+    background: #990000;
+    box-shadow: 0 10px 25px rgba(255, 80, 80, 0.6);
+}
+
+tr:last-child td:hover {
+    background: linear-gradient(#cc0000, #990000);
+    box-shadow: 0 10px 30px rgba(255, 70, 70, 0.7);
+}
